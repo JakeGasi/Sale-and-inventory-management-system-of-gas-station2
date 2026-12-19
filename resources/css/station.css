@@ -225,6 +225,34 @@ body:has(.station-guest) { background: radial-gradient(ellipse at top, #fff1b9, 
     border-bottom: 1px solid var(--station-border);
 }
 .station-shift-header h3 { overflow-wrap: anywhere; }
+.station-shift-close-fields {
+    flex-basis: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 28rem) max-content;
+    grid-template-areas: "label ." "notes submit" "help .";
+    column-gap: .65rem;
+}
+.station-shift-close-fields > label { grid-area: label; }
+.station-shift-close-fields > .form-control {
+    grid-area: notes;
+    min-height: calc(2lh + .75rem + 2 * var(--bs-border-width));
+    field-sizing: content;
+    align-content: center;
+    padding-block: .5rem;
+    text-align: left;
+}
+.station-shift-close-fields > small { grid-area: help; }
+.station-shift-close-fields > .btn {
+    grid-area: submit;
+    align-self: center;
+    justify-self: start;
+}
+@supports not (field-sizing: content) {
+    .station-shift-close-fields > .form-control {
+        padding-block: calc(.375rem + .625em);
+    }
+}
 @media screen and (min-height: 17rem) {
     .station-scroll-table {
         max-block-size: min(36rem, 60dvh);
@@ -275,6 +303,11 @@ body:has(.station-guest) { background: radial-gradient(ellipse at top, #fff1b9, 
 }
 @media (max-width: 575.98px) {
     .station-actions > label { flex-basis: 100%; max-width: none; }
+    .station-shift-close-fields {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "label" "notes" "help" "submit";
+    }
+    .station-shift-close-fields > .btn { margin-block-start: .65rem; }
     .station-header { gap: .4rem; }
     .station-header-title, .station-account { gap: .4rem; }
 }

@@ -110,6 +110,32 @@ document.querySelectorAll('[data-shift-close]').forEach(form => {
     cash.addEventListener('input', update);
     notes.addEventListener('input', update);
     update();
+
+    if (!CSS.supports('field-sizing', 'content')) {
+        const resizeNotes = () => {
+            if (!notes.clientWidth) return;
+            notes.style.height = 'auto';
+            const borderHeight = notes.offsetHeight - notes.clientHeight;
+            notes.style.height = `${notes.scrollHeight + borderHeight}px`;
+        };
+
+        notes.addEventListener('input', resizeNotes);
+        resizeNotes();
+
+        if (typeof ResizeObserver !== 'function') {
+            window.addEventListener('resize', resizeNotes);
+            return;
+        }
+
+        let width = notes.clientWidth;
+        const observer = new ResizeObserver(() => {
+            const nextWidth = notes.clientWidth;
+            if (nextWidth === width) return;
+            width = nextWidth;
+            resizeNotes();
+        });
+        observer.observe(notes, { box: 'border-box' });
+    }
 });
 
 const inventoryGrades = document.getElementById('inventory-grades');

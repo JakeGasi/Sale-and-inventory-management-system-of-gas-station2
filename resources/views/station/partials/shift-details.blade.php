@@ -34,11 +34,13 @@
                     <div><dt>Cash variance</dt><dd data-cash-variance>—</dd></div>
                     <div><dt>Variance status</dt><dd data-cash-status>Pending count</dd></div>
                 </dl>
-                <label>Explanation / reason
-                    <textarea class="form-control" name="notes" maxlength="500" aria-describedby="cash-explanation-{{ $shift->id }}">{{ old('notes') }}</textarea>
+                <div class="station-shift-close-fields">
+                    <label for="cash-notes-{{ $shift->id }}">Explanation / reason</label>
+                    <textarea class="form-control" id="cash-notes-{{ $shift->id }}" name="notes" rows="1" maxlength="500"
+                              placeholder="Enter an explanation" aria-describedby="cash-explanation-{{ $shift->id }}">{{ old('notes') }}</textarea>
                     <small id="cash-explanation-{{ $shift->id }}" data-cash-explanation>Required for a cash shortage or excess.</small>
-                </label>
-                <button type="submit" class="btn btn-warning align-self-end">Close shift</button>
+                    <button type="submit" class="btn btn-warning">Close shift</button>
+                </div>
             </form>
         @endcan
         @can('variance.approve')
